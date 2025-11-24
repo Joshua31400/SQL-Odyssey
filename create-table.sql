@@ -1,6 +1,6 @@
 -- SQL script to create the 'students' table with type definitions and constraints
 CREATE TABLE students (
-    StudentId INTEGER AUTOINCREMENT PRIMARY KEY NOT NULL,
+    StudentId INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
     FirstName VARCHAR(80) NOT NULL,
     LastName VARCHAR(80) NOT NULL,
     Birthday DATE NOT NULL,
