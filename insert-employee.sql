@@ -1,3 +1,3 @@
 -- This query inserts a new employee into the employees table with specified details. The ReportsTo field is set by selecting the EmployeeId of an existing employee named Michael Mitchell.
 INSERT INTO employees (FirstName, LastName, Title, ReportsTo, BirthDate, HireDate, Address, City, State, Country, PostalCode, Phone, Fax, Email)
-VALUES ('John', 'Doe', 'IT Developer', (SELECT EmployeeId FROM employees WHERE FirstName = 'Michael' AND LastName = 'Mitchell'), '1999-03-18', '2020-03-18', '142 rue Sainte-Catherine', 'Bordeaux', 'NA', 'France', '33000', '+33 6 77 88 99 10', '+33 5 68 89 90 90', 'john.doe@gmail.com');
+VALUES ('John', 'Doe', 'IT Developer', (SELECT EmployeeId FROM employees WHERE FirstName = 'Michael' AND LastName = 'Mitchell'), '1999-03-18 00:00:00', '2020-03-18 00:00:00', '142 rue Sainte-Catherine', 'Bordeaux', 'NA', 'France', '33000', '+33 6 77 88 99 10', '+33 5 68 89 90 90', 'john.doe@gmail.com');
