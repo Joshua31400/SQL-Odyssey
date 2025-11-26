@@ -1,1 +1,3 @@
-SELECT invoices, Total FROM invoices WHERE BillingCity IN ('Paris', 'London')
+SELECT InvoiceId, TotalAmount
+FROM invoices
+WHERE BillingCity IN ('Paris', 'London');
