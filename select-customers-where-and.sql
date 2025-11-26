@@ -1,3 +1,4 @@
+-- This SQL query retrieves the first and last names of customers
 SELECT FirstName, LastName
 FROM customers
 WHERE Country = 'USA'
