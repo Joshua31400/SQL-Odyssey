@@ -9,5 +9,4 @@ SELECT
 FROM artists
          JOIN albums ON artists.ArtistId = albums.ArtistId
 GROUP BY artists.ArtistId, artists.Name
-ORDER BY NbAlbums DESC, artists.Name
 LIMIT 100
