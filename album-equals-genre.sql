@@ -1,6 +1,5 @@
-SELECT tracks.*
-FROM tracks
-JOIN albums ON tracks.AlbumId = albums.AlbumId
+SELECT albums.*
+FROM albums
 WHERE albums.Title IN (
     SELECT Name
     FROM genres
