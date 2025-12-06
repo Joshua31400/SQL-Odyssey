@@ -7,6 +7,7 @@ SELECT
         WHEN COUNT(albums.AlbumId) >= 10 THEN 'Very Productive'
         END AS IsProductive
 FROM artists
-         LEFT JOIN albums ON artists.ArtistId = albums.ArtistId
+         JOIN albums ON artists.ArtistId = albums.ArtistId
 GROUP BY artists.ArtistId, artists.Name
+ORDER BY artists.Name
 LIMIT 100
