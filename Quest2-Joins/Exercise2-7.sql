@@ -1,0 +1,4 @@
+-- Make a query that will select for each tracks of the composer AC/DC:
+-- the Name
+-- the time Milliseconds
+-- The results should be sorted in ascending order according to the duration in Milliseconds

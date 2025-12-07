@@ -1,0 +1,72 @@
+This file contains the SQL queries for the exercises in Quest 1.
+
+---------------------------------------
+Exercise 1-1:
+SELECT * FROM employees;
+---------------------------------------
+Exercise 1-2:
+SELECT FirstName , LastName, Title FROM employees;
+---------------------------------------
+Exercise 1-3:
+SELECT EmployeeId AS Identifiant, LastName AS Nom, FirstName AS Prenom
+FROM employees;
+---------------------------------------
+Exercise 1-4:
+CREATE TABLE students (
+    StudentId INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    FirstName VARCHAR(80) NOT NULL,
+    LastName VARCHAR(80) NOT NULL,
+    Birthday DATE NOT NULL,
+    City VARCHAR(50) NOT NULL
+);
+---------------------------------------
+Exercise 1-5:
+ALTER TABLE tracks
+RENAME TO songs;
+---------------------------------------
+Exercise 1-6:
+ALTER TABLE artists
+ADD COLUMN year INTEGER;
+---------------------------------------
+Exercise 1-7:
+ALTER TABLE invoices
+RENAME COLUMN Total TO TotalAmount;
+---------------------------------------
+Exercise 1-8:
+INSERT INTO genres (Name) VALUES ('Electro');
+---------------------------------------
+Exercise 1-9:
+INSERT INTO employees (FirstName, LastName, Title, ReportsTo, BirthDate, HireDate, Address, City, State, Country, PostalCode, Phone, Fax, Email)
+VALUES (
+'John',
+ 'Doe',
+  'IT Developer',
+   (SELECT EmployeeId FROM employees WHERE FirstName = 'Michael' AND LastName = 'Mitchell'),
+    '1999-03-18 00:00:00',
+     '2020-03-18 00:00:00',
+      '142 rue Sainte-Catherine',
+       'Bordeaux',
+        'NA',
+         'France',
+          '33000',
+           '+33 6 77 88 99 10',
+            '+33 5 68 89 90 90',
+             'john.doe@gmail.com');
+---------------------------------------
+Exercise 1-10:
+UPDATE genres
+SET Name= 'Rap' WHERE Name='Hip Hop/Rap';
+---------------------------------------
+Exercise 1-11:
+UPDATE employees
+SET Title = 'IT Manager',
+    ReportsTo = (SELECT EmployeeId FROM employees WHERE FirstName = 'Andrew' AND LastName = 'Adams')
+WHERE FirstName = 'Robert' AND LastName = 'King';
+---------------------------------------
+Exercise 1-12:
+DELETE FROM artists;
+---------------------------------------
+Exercise 1-13:
+DELETE FROM genres
+WHERE Name = 'Reggae';
+---------------------------------------

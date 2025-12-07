@@ -1,0 +1,2 @@
+-- The production team tries to count the number of tracks associated with each genre.
+-- You must perform a query which will retrieve the Name of each genre as well as the number of tracks associated with this genre with the alias NumberOfTracks

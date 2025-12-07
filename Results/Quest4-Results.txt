@@ -1,0 +1,85 @@
+This file contains the SQL queries for the exercises in Quest 4.
+
+---------------------------------------
+Exercice 4-1:
+SELECT InvoiceId, Total,
+  CASE
+    WHEN Total < 5 THEN 'Price lower than 5$'
+    WHEN Total < 10 THEN 'Price lower than 10$'
+    ELSE 'Price greater than 10$'
+  END AS "CASE"
+FROM invoices
+LIMIT 100;
+---------------------------------------
+Exercice 4-2:
+SELECT FirstName, LastName, Country,
+       CASE
+           WHEN Country IN ('USA', 'Canada', 'Brazil', 'Argentina', 'Chile') THEN 'America'
+           WHEN Country IN ('India', 'China', 'Japan') THEN 'Asia'
+           WHEN Country IN ('France', 'Germany', 'United Kingdom', 'Spain', 'Italy', 'Belgium', 'Norway', 'Sweden', 'Poland', 'Portugal', 'Czech Republic', 'Austria', 'Hungary', 'Netherlands', 'Denmark', 'Ireland', 'Finland') THEN 'Europe'
+           WHEN Country IN ('Australia') THEN 'Oceania'
+           ELSE 'Other'
+           END AS Continent
+FROM customers
+---------------------------------------
+Exercice 4-3:
+SELECT tracks.Name
+FROM invoice_items
+JOIN tracks ON invoice_items.TrackId = tracks.TrackId
+WHERE invoice_items.InvoiceId = (
+    SELECT InvoiceId
+    FROM invoices
+    ORDER BY InvoiceDate DESC
+    LIMIT 1
+)
+---------------------------------------
+Exercice 4-4:
+SELECT
+    artists.Name AS ArtistName,
+    albums.Title AS AlbumName,
+    tracks.Name AS TrackName,
+    ROUND(tracks.Bytes / 1000000.0, 2) || ' MB' AS MegaBytes
+FROM tracks
+         JOIN albums ON tracks.AlbumId = albums.AlbumId
+         JOIN artists ON albums.ArtistId = artists.ArtistId
+WHERE albums.Title = 'American Idiot'
+---------------------------------------
+Exercice 4-5:
+SELECT
+    artists.Name,
+    COUNT(albums.AlbumId) AS NbAlbums,
+    CASE
+        WHEN COUNT(albums.AlbumId) = 1 THEN 'Unproductive'
+        WHEN COUNT(albums.AlbumId) > 1 AND COUNT(albums.AlbumId) < 10 THEN 'Productive'
+        WHEN COUNT(albums.AlbumId) >= 10 THEN 'Very Productive'
+        END AS IsProductive
+FROM artists
+         JOIN albums ON artists.ArtistId = albums.ArtistId
+GROUP BY artists.ArtistId, artists.Name
+LIMIT 100
+---------------------------------------
+Exercice 4-6:
+SELECT albums.*
+FROM albums
+WHERE albums.Title IN (
+    SELECT Name
+    FROM genres
+)
+---------------------------------------
+Exercice 4-7:
+DELETE FROM tracks
+WHERE AlbumId IN (
+    SELECT AlbumId
+    FROM albums
+    WHERE Title = 'Facelift'
+)
+---------------------------------------
+Exercice 4-8:
+UPDATE invoices
+SET total = total +
+    CASE
+        WHEN BillingCountry = 'France' THEN 3
+        WHEN BillingCountry = 'USA' THEN 5
+        ELSE 1
+    END
+---------------------------------------

@@ -1,0 +1,2 @@
+-- TYour company has lost the rights to certain albums.
+-- You must delete all albums with ArtistId between 1 and 22.

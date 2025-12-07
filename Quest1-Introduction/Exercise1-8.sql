@@ -1,0 +1,2 @@
+-- The music department asks you to add a new genres to the database.
+-- Add a genre Electro.

@@ -1,0 +1,1 @@
+-- Select the tracks with the minimum and maximum duration with the respective aliases MinTrack and MaxTrack using appropriate SQL functions.

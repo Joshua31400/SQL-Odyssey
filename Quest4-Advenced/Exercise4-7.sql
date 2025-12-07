@@ -1,0 +1,3 @@
+-- The music department has decided to remove various tracks from the database.
+-- You are responsible for deleting all tracks whose album is Facelift.
+-- You must use a subquery in order to validate this exercise.

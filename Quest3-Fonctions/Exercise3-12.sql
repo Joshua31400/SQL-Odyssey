@@ -1,0 +1,4 @@
+-- Select the FirstName and the LastName (with alias FullName which represents the concatenation of the first name and the last name in uppercase)
+-- of each employees who have a position Title of Sales Support Agent.
+-- You must also select the number of customers (with alias NumberOfCustomers) assigned to them (each customer is associated with a Support Agent).
+-- The result must be ordered by NumberOfCustomers in ascending order.

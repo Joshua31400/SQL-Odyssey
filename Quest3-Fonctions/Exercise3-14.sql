@@ -1,0 +1,4 @@
+-- Select the FirstName and the LastName (with alias FullName which represents the concatenation of the first name and the last name in uppercase)
+-- of each customers. You must also select the sum of all their invoices with alias AllInvoices.
+-- You must list these informations only if the sum of all their invoices is greater than 38 €.
+-- You must order result by name in ascending order.

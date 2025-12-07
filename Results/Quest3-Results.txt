@@ -1,0 +1,89 @@
+This file contains the SQL queries for the exercises in Quest 3.
+
+---------------------------------------
+Exercise 3-1:
+SELECT SUM(i.Total) AS AllInvoicesTotalPrice
+FROM customers c
+JOIN invoices i ON c.CustomerId = i.CustomerId
+WHERE c.FirstName = 'Tim' AND c.LastName = 'Goyer';
+---------------------------------------
+Exercise 3-2:
+SELECT COUNT(*) AS NbCompanies
+FROM customers
+WHERE Company IS NOT NULL
+  AND TRIM(Company) <> '';
+---------------------------------------
+Exercise 3-3:
+SELECT
+MIN(Milliseconds) AS MinTrack,
+MAX(Milliseconds) AS MaxTrack
+FROM tracks;
+---------------------------------------
+Exercise 3-4:
+SELECT c.FirstName, c.LastName, AVG(i.Total) AS InvoicesAverage FROM customers c
+JOIN invoices i ON c.CustomerId = i.CustomerId
+GROUP BY c.CustomerId
+ORDER BY c.FirstName ASC;
+---------------------------------------
+Exercise 3-5:
+SELECT FirstName || ' ' || LastName || ' lives in ' || City AS Employee
+FROM employees
+---------------------------------------
+Exercise 3-6:
+SELECT i.InvoiceId, t.Name AS InvoiceItem, i.UnitPrice FROM invoice_items i
+JOIN tracks t ON i.TrackId = t.TrackId
+WHERE i.InvoiceId = 10
+ORDER BY t.name ASC
+---------------------------------------
+Exercise 3-7:
+SELECT a.Name FROM artists a
+JOIN albums al ON a.ArtistId = al.ArtistId
+GROUP BY a.ArtistId
+HAVING COUNT(al.AlbumId) >= 4
+ORDER BY a.Name DESC;
+---------------------------------------
+Exercise 3-8:
+SELECT upper(LastName) AS LastNameUpper, FirstName FROM customers
+WHERE length(FirstName) > 5 AND length(LastName) > 5
+ORDER BY LastName, FirstName;
+---------------------------------------
+Exercise 3-9:
+SELECT EmployeeId, LastName, FirstName, strftime('%d/%m/%Y', HireDate) AS HireFrenchDate
+FROM employees
+ORDER BY HireDate ASC;
+---------------------------------------
+Exercise 3-10:
+SELECT g.name, COUNT(t.trackID) AS NumberOfTracks
+FROM genres g
+JOIN tracks t ON g.genreID = t.genreID
+GROUP BY g.genreID
+ORDER BY g.Name ASC;
+---------------------------------------
+Exercise 3-11:
+SELECT g.Name, AVG(t.Milliseconds) AS AverageDuration
+FROM genres g
+JOIN tracks t ON g.GenreId = t.GenreId
+GROUP BY g.GenreId, g.Name
+ORDER BY AverageDuration DESC;
+---------------------------------------
+Exercise 3-12:
+SELECT employees.FirstName || ' ' || upper(employees.LastName) AS FullName, COUNT(customers.CustomerId) AS NumberOfCustomers
+FROM customers
+JOIN employees ON customers.SupportRepId = employees.EmployeeId
+WHERE employees.Title = 'Sales Support Agent'
+GROUP BY employees.EmployeeId
+ORDER BY NumberOfCustomers ASC;
+---------------------------------------
+Exercise 3-13:
+SELECT FirstName, LastName, CAST(strftime('%Y', HireDate) AS INTEGER) - CAST(strftime('%Y', BirthDate) AS INTEGER) AS ApproximateAge
+FROM employees
+ORDER BY ApproximateAge ASC;
+---------------------------------------
+Exercise 3-14:
+SELECT c.FirstName || ' ' || upper(c.LastName) AS FullName, SUM(i.Total) AS AllInvoices
+FROM customers c
+JOIN invoices i ON c.CustomerId = i.CustomerId
+GROUP BY c.CustomerId
+HAVING SUM(i.Total) > 38
+ORDER BY FullName;
+---------------------------------------

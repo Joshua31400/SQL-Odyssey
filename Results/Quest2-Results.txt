@@ -1,0 +1,95 @@
+This file contains the SQL queries for the exercises in Quest 2.
+
+---------------------------------------
+Exercise 2-1:
+SELECT * FROM Customers WHERE Company = 'Microsoft Corporation';
+---------------------------------------
+Exercise 2-2:
+SELECT InvoiceId, Total
+FROM invoices
+WHERE BillingCity IN ('Paris', 'London');
+---------------------------------------
+Exercise 2-3:
+SELECT FirstName, LastName
+FROM customers
+WHERE Country = 'USA'
+  AND SupportRepId = (
+    SELECT EmployeeId
+    FROM employees
+    WHERE FirstName = 'Jane'
+      AND LastName = 'Peacock'
+);
+---------------------------------------
+Exercise 2-4:
+DELETE FROM albums
+WHERE ArtistId BETWEEN 1 AND 22;
+---------------------------------------
+Exercise 2-5:
+SELECT *
+FROM artists
+WHERE Name LIKE 'A%';
+---------------------------------------
+Exercise 2-6:
+SELECT *
+FROM invoices
+WHERE BillingState IS NULL
+  AND BillingPostalCode IS NULL
+  AND Total > 10;
+---------------------------------------
+Exercise 2-7:
+SELECT Name, Milliseconds
+FROM tracks
+WHERE Composer = 'AC/DC'
+ORDER BY Milliseconds ASC;
+---------------------------------------
+Exercise 2-8:
+SELECT *
+FROM invoices
+WHERE BillingCity IN ('Bordeaux', 'Paris', 'Stuttgart')
+ORDER BY Total DESC;
+---------------------------------------
+Exercise 2-9:
+SELECT *
+FROM invoices
+ORDER BY InvoiceDate DESC
+LIMIT 15;
+---------------------------------------
+Exercise 2-10:
+SELECT DISTINCT Name
+FROM playlists
+WHERE Name LIKE 'M%'
+ORDER BY Name ASC;
+---------------------------------------
+Exercise 2-11:
+SELECT albums.Title AS AlbumName, artists.Name AS ArtistName
+FROM albums
+INNER JOIN artists ON albums.ArtistId = artists.ArtistId
+LIMIT 100;
+---------------------------------------
+Exercise 2-12:
+SELECT customers.FirstName, customers.LastName, customers.Company, invoices.Total AS InvoiceTotalPrice
+FROM customers
+INNER JOIN invoices ON customers.CustomerId = invoices.CustomerId
+WHERE customers.Company IS NOT NULL;
+---------------------------------------
+Exercise 2-13:
+SELECT artists.Name, albums.Title AS AlbumTitle
+FROM artists
+LEFT JOIN albums ON artists.ArtistId = albums.ArtistId
+LIMIT 100;
+---------------------------------------
+ExerCISE 2-14:
+SELECT albums.Title AS AlbumName, tracks.Name AS TrackName, tracks.Milliseconds
+FROM albums
+INNER JOIN tracks ON albums.AlbumId = tracks.AlbumId
+ORDER BY tracks.Milliseconds ASC
+LIMIT 50;
+---------------------------------------
+Exercise 2-15:
+SELECT DISTINCT tracks.Name AS TrackName, playlists.Name AS PlaylistName
+FROM playlist_track
+INNER JOIN tracks ON playlist_track.TrackId = tracks.TrackId
+INNER JOIN playlists ON playlist_track.PlaylistId = playlists.PlaylistId
+WHERE playlists.Name = 'TV Shows'
+LIMIT 100;
+---------------------------------------

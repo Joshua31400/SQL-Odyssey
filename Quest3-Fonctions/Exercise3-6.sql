@@ -1,0 +1,6 @@
+-- You must retrieve information on the products purchased during the invoice which has the identifier 10.
+-- Collect :
+-- the invoice number InvoiceId
+-- the name of the item (track) with alias InvoiceItem
+-- the UnitPrice of each item
+-- You must order result by track name in ascending order.

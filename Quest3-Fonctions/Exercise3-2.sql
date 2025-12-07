@@ -1,0 +1,1 @@
+-- Count the number of customers who have a Company with the alias NbCompanies.

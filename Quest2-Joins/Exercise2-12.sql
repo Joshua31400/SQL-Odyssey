@@ -1,0 +1,6 @@
+-- Make a join between the customers and invoices table.
+-- You must list the information (below) of the customers who are part of a Company :
+-- the customer first name FirstName
+-- the customer last name LastName
+-- the customer company name Company
+-- the invoice total price of each invoice Total with alias InvoiceTotalPrice
